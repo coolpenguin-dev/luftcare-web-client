@@ -21,7 +21,7 @@ import Vue from 'vue';
 
 import { RegisteredLayout, RegisteredMiddleware } from '@/enums';
 import { MutationCreateSymptomQuestionnaireArgs } from '@/types/gql';
-import CreateSymptomQuestionnaireMutationGQL from '@/graphql/mutations/SymptomQuestionnaires/createSymptomQuestionnaire';
+import CreateSymptomQuestionnaireMutation from '@/graphql/mutations/SymptomQuestionnaires/createSymptomQuestionnaire';
 
 import ShadowedCard from '@/components/atoms/ShadowedCard.vue';
 import TheHeader, { Props as HeaderProps } from '@/components/molecules/HeaderWithBreadcrumbs.vue';
@@ -63,7 +63,7 @@ export default Vue.extend<Data, Methods, Computed, Props>({
           items: [
             { label: 'Início', to: '/dashboard' },
             { label: 'Questionários', to: '/dashboard/questionarios' },
-            { label: 'Criar', to: '/dashboard/questionarios/novo' },
+            { label: 'Criar', to: '' },
           ],
         },
       };
@@ -77,7 +77,7 @@ export default Vue.extend<Data, Methods, Computed, Props>({
       const loading = this.$loading({ lock: true, text: 'Criando questionário...' });
 
       await this.$apollo
-        .mutate({ mutation: CreateSymptomQuestionnaireMutationGQL, variables: mutationArgs })
+        .mutate({ mutation: CreateSymptomQuestionnaireMutation, variables: mutationArgs })
         .then(this.handleFormCreationSuccess)
         .catch(this.$clientErrorHandler)
         .finally(() => loading.close());
