@@ -56,12 +56,12 @@
 
 <script lang="ts">
 import Vue from 'vue';
-import msk from 'msk';
-import { Form } from 'element-ui';
 import { trim } from 'lodash';
+import { Form } from 'element-ui';
 import { RecordPropsDefinition } from 'vue/types/options';
 import { ElFormProps } from '~/types/element-ui';
 import { CreateUserInput } from '~/types/gql';
+import { getMaskedPhoneNumber } from '~/helpers/masks';
 import { UpdateFieldWithValueFunction } from '~/types/helpers';
 
 type Data = {};
@@ -108,10 +108,7 @@ export default Vue.extend<Data, Methods, Computed, Props>({
         return this.value.phoneNumber;
       },
       set(value = '') {
-        const eightDigitPhoneMask = '(99) 9999-9999';
-        const nineDigitPhoneMask = '(99) 99999-9999';
-        const mask = value.length >= 15 ? nineDigitPhoneMask : eightDigitPhoneMask;
-        const maskedValue = msk.fit(value, mask);
+        const maskedValue = getMaskedPhoneNumber(value);
         this.updatePatientField('phoneNumber', maskedValue);
       },
     },
